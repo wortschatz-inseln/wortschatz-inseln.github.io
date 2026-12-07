@@ -78,6 +78,11 @@ a:focus-visible,button:focus-visible{outline:4px solid #2A1F5C;outline-offset:3p
     </section>
 
     <section style="flex: none; display: flex; align-items: center; gap: 12px">
+      <span style="font-weight: 800; font-size: 17px">Was üben?</span>
+      <sc-for list="{{ arts }}" as="a" hint-placeholder-count="3">
+        <button class="btn {{ a.cls }}" type="button" onClick="{{ a.pick }}" style="height: 48px; padding: 0 20px; border-radius: 999px; font-size: 17px; box-sizing: border-box">{{ a.t }}</button>
+      </sc-for>
+      <span style="width: 16px"></span>
       <span style="font-weight: 800; font-size: 17px">Wie viele Aufgaben?</span>
       <sc-for list="{{ sizes }}" as="z" hint-placeholder-count="5">
         <button class="btn {{ z.cls }}" type="button" onClick="{{ z.pick }}" style="height: 48px; padding: 0 18px; border-radius: 999px; font-size: 17px; box-sizing: border-box">{{ z.t }}</button>
@@ -87,10 +92,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #2A1F5C;outline-offset:3p
     <section style="flex: 1; min-height: 0; background: #fff; border-radius: 28px; box-shadow: 0 6px 0 #D5CCF2; padding: 14px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
       <div style="display: flex; align-items: center; gap: 12px">
         <span style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 22px">Eigene Reihen üben</span>
-        <span style="font-size: 15px; color: #5A4E8C; flex: 1">Tippe eine oder mehrere Reihen an. Oben Mal, unten Geteilt.</span>
-        <sc-for list="{{ arts }}" as="a" hint-placeholder-count="3">
-          <button class="btn {{ a.cls }}" type="button" onClick="{{ a.pick }}" style="height: 44px; padding: 0 16px; border-radius: 999px; font-size: 16px; box-sizing: border-box">{{ a.t }}</button>
-        </sc-for>
+        <span style="font-size: 15px; color: #5A4E8C; flex: 1">Tippe eine oder mehrere Reihen an. Oben die Mal-, unten die Geteilt-Aufgaben.</span>
       </div>
       <ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px">
         <sc-for list="{{ reihen }}" as="r" hint-placeholder-count="10">

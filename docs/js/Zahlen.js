@@ -211,17 +211,21 @@ window.__Component = class Component extends DCLogic {
     this.setState({ screen: "round" });
     this.next();
   }
+  artOps() {
+    const a = this.store.cfg.art || "md";
+    return a === "m" ? ["m"] : a === "d" ? ["d"] : ["m", "d"];
+  }
   startAdaptive() {
     const c = this.store.cfg;
-    this.start("adaptiv", ["m", "d"].filter((o) => c.ops[o]), c.reihen.length ? c.reihen : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    this.start("adaptiv", this.artOps(), c.reihen.length ? c.reihen : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   }
   startUnsure() {
     const c = this.store.cfg;
-    this.start("unsicher", ["m", "d"].filter((o) => c.ops[o]), c.reihen);
+    this.start("unsicher", this.artOps(), c.reihen);
   }
   startReihen() {
     if (!this.sel.length) return;
-    this.start("reihen", this.art === "m" ? ["m"] : this.art === "d" ? ["d"] : ["m", "d"], this.sel.slice().sort((a, b) => a - b));
+    this.start("reihen", this.artOps(), this.sel.slice().sort((a, b) => a - b));
   }
   resume() {
     const r = this.store.round;
@@ -293,14 +297,20 @@ window.__Component = class Component extends DCLogic {
       return;
     }
     if (s.tries === 0) {
-      this.setState({ tries: 1, ms, input: "", ok: false, msg: "Fast! Denk noch einmal in Ruhe nach." });
+      this.lastIn = s.input;
+      this.setState({ tries: 1, ms, input: "", ok: false, msg: s.input + " stimmt noch nicht. Denk noch einmal in Ruhe nach." });
       return;
     }
+    this.lastIn = s.input;
     this.done("w", ms);
   }
   done(outcome, ms) {
     const r = this.store.round, s = this.state, x = parseKey(s.cur), tok = this.tok;
     resolve(this.store, r.ctx, s.cur, outcome, ms, Date.now());
+    if (outcome !== "r") {
+      const lg = this.store.log[this.store.log.length - 1];
+      if (lg) lg.i = this.lastIn || "";
+    }
     r.cur = "";
     this.save();
     if (outcome === "r") {
@@ -343,7 +353,7 @@ window.__Component = class Component extends DCLogic {
     const colors = { grau: "#D9DEE3", gelb: "#FFD54A", orange: "#F5902E", gruen: "#3FAE5B" };
     const rd = st.round;
     v.hasResume = !!rd;
-    v.resumeText = rd ? "Deine Runde wartet: " + rd.ctx.asked + (rd.ctx.size ? " von " + rd.ctx.size : "") + " Aufgaben geschafft." : "";
+    v.resumeText = rd ? "Deine Runde (" + (rd.ctx.ops.length === 2 ? "Mal + Geteilt" : rd.ctx.ops[0] === "m" ? "Mal" : "Geteilt") + ") wartet: " + rd.ctx.asked + (rd.ctx.size ? " von " + rd.ctx.size : "") + " Aufgaben geschafft." : "";
     let unsure = 0, dueCount = 0;
     Object.keys(st.items).forEach((k) => {
       const it = st.items[k], q = status(it);
@@ -361,9 +371,10 @@ window.__Component = class Component extends DCLogic {
       self.save();
       self.setState({ ver: s.ver + 1 });
     } }));
-    const arts = [["m", "Mal"], ["d", "Geteilt"], ["md", "Beides"]];
-    v.arts = arts.map((a) => ({ t: a[1], cls: self.art === a[0] ? "btn-on" : "btn-soft", pick: () => {
-      self.art = a[0];
+    const arts = [["m", "Mal"], ["d", "Geteilt"], ["md", "Mal + Geteilt"]];
+    v.arts = arts.map((a) => ({ t: a[1], cls: (cfg.art || "md") === a[0] ? "btn-on" : "btn-soft", pick: () => {
+      cfg.art = a[0];
+      self.save();
       self.setState({ ver: s.ver + 1 });
     } }));
     v.reihen = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => {

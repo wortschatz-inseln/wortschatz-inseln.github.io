@@ -71,6 +71,11 @@ a:focus-visible,button:focus-visible{outline:4px solid #2A1F5C;outline-offset:3p
     </section>
 
     <section style="flex: none; display: flex; align-items: center; gap: 12px">
+      <span style="font-weight: 800; font-size: 17px">Was üben?</span>
+      <sc-for list="{{ arts }}" as="a" hint-placeholder-count="3">
+        <button class="btn {{ a.cls }}" type="button" onClick="{{ a.pick }}" style="height: 48px; padding: 0 20px; border-radius: 999px; font-size: 17px; box-sizing: border-box">{{ a.t }}</button>
+      </sc-for>
+      <span style="width: 16px"></span>
       <span style="font-weight: 800; font-size: 17px">Wie viele Aufgaben?</span>
       <sc-for list="{{ sizes }}" as="z" hint-placeholder-count="5">
         <button class="btn {{ z.cls }}" type="button" onClick="{{ z.pick }}" style="height: 48px; padding: 0 18px; border-radius: 999px; font-size: 17px; box-sizing: border-box">{{ z.t }}</button>
@@ -80,10 +85,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #2A1F5C;outline-offset:3p
     <section style="flex: 1; min-height: 0; background: #fff; border-radius: 28px; box-shadow: 0 6px 0 #D5CCF2; padding: 14px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
       <div style="display: flex; align-items: center; gap: 12px">
         <span style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 22px">Eigene Reihen üben</span>
-        <span style="font-size: 15px; color: #5A4E8C; flex: 1">Tippe eine oder mehrere Reihen an. Oben Mal, unten Geteilt.</span>
-        <sc-for list="{{ arts }}" as="a" hint-placeholder-count="3">
-          <button class="btn {{ a.cls }}" type="button" onClick="{{ a.pick }}" style="height: 44px; padding: 0 16px; border-radius: 999px; font-size: 16px; box-sizing: border-box">{{ a.t }}</button>
-        </sc-for>
+        <span style="font-size: 15px; color: #5A4E8C; flex: 1">Tippe eine oder mehrere Reihen an. Oben die Mal-, unten die Geteilt-Aufgaben.</span>
       </div>
       <ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px">
         <sc-for list="{{ reihen }}" as="r" hint-placeholder-count="10">
@@ -321,9 +323,10 @@ class Component extends DCLogic {
     this.setState({ screen: 'round' });
     this.next();
   }
-  startAdaptive() { const c = this.store.cfg; this.start('adaptiv', ['m', 'd'].filter((o) => c.ops[o]), c.reihen.length ? c.reihen : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); }
-  startUnsure() { const c = this.store.cfg; this.start('unsicher', ['m', 'd'].filter((o) => c.ops[o]), c.reihen); }
-  startReihen() { if (!this.sel.length) return; this.start('reihen', this.art === 'm' ? ['m'] : (this.art === 'd' ? ['d'] : ['m', 'd']), this.sel.slice().sort((a, b) => a - b)); }
+  artOps() { const a = this.store.cfg.art || 'md'; return a === 'm' ? ['m'] : (a === 'd' ? ['d'] : ['m', 'd']); }
+  startAdaptive() { const c = this.store.cfg; this.start('adaptiv', this.artOps(), c.reihen.length ? c.reihen : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); }
+  startUnsure() { const c = this.store.cfg; this.start('unsicher', this.artOps(), c.reihen); }
+  startReihen() { if (!this.sel.length) return; this.start('reihen', this.artOps(), this.sel.slice().sort((a, b) => a - b)); }
   resume() { const r = this.store.round; if (!r) return; this.setState({ screen: 'round' }); if (r.cur) this.show(r.cur); else this.next(); }
   dropResume() { this.store.round = null; this.save(); this.setState({ ver: this.state.ver + 1 }); }
   again() { const r = this.lastCfg; if (r) this.start(r.mode, r.ops, r.reihen); else this.toHub(); }
@@ -356,12 +359,13 @@ class Component extends DCLogic {
     if (!s.input) return;
     const ms = s.tries === 0 ? Date.now() - s.t0 : s.ms;
     if (+s.input === x.ans) { this.done(s.tries === 0 ? 'r' : 'h', ms); return; }
-    if (s.tries === 0) { this.setState({ tries: 1, ms: ms, input: '', ok: false, msg: 'Fast! Denk noch einmal in Ruhe nach.' }); return; }
-    this.done('w', ms);
+    if (s.tries === 0) { this.lastIn = s.input; this.setState({ tries: 1, ms: ms, input: '', ok: false, msg: s.input + ' stimmt noch nicht. Denk noch einmal in Ruhe nach.' }); return; }
+    this.lastIn = s.input; this.done('w', ms);
   }
   done(outcome, ms) {
     const r = this.store.round, s = this.state, x = parseKey(s.cur), tok = this.tok;
     resolve(this.store, r.ctx, s.cur, outcome, ms, Date.now());
+    if (outcome !== 'r') { const lg = this.store.log[this.store.log.length - 1]; if (lg) lg.i = this.lastIn || ''; }
     r.cur = ''; this.save();
     if (outcome === 'r') {
       this.setState({ answered: true, ok: true, msg: ['Richtig!', 'Genau!', 'Super!', 'Stimmt!'][ri(0, 3)] });
@@ -392,7 +396,7 @@ class Component extends DCLogic {
     // Hub
     const rd = st.round;
     v.hasResume = !!rd;
-    v.resumeText = rd ? 'Deine Runde wartet: ' + rd.ctx.asked + (rd.ctx.size ? ' von ' + rd.ctx.size : '') + ' Aufgaben geschafft.' : '';
+    v.resumeText = rd ? 'Deine Runde (' + (rd.ctx.ops.length === 2 ? 'Mal + Geteilt' : (rd.ctx.ops[0] === 'm' ? 'Mal' : 'Geteilt')) + ') wartet: ' + rd.ctx.asked + (rd.ctx.size ? ' von ' + rd.ctx.size : '') + ' Aufgaben geschafft.' : '';
     let unsure = 0, dueCount = 0;
     Object.keys(st.items).forEach((k) => { const it = st.items[k], q = status(it); if (it.n && q !== 'gruen') unsure++; });
     v.unsureText = unsure ? unsure + ' Aufgaben brauchen noch Übung.' : 'Noch keine – starte erst eine Runde.';
@@ -401,8 +405,8 @@ class Component extends DCLogic {
     v.resume = () => self.resume(); v.dropResume = () => self.dropResume();
     const sizes = [[20, '20 kurz'], [40, '40 normal'], [60, '60 intensiv'], [100, '100 groß'], [0, 'frei']];
     v.sizes = sizes.map((z) => ({ t: z[1], cls: cfg.size === z[0] ? 'btn-on' : 'btn-soft', pick: () => { cfg.size = z[0]; self.save(); self.setState({ ver: s.ver + 1 }); } }));
-    const arts = [['m', 'Mal'], ['d', 'Geteilt'], ['md', 'Beides']];
-    v.arts = arts.map((a) => ({ t: a[1], cls: self.art === a[0] ? 'btn-on' : 'btn-soft', pick: () => { self.art = a[0]; self.setState({ ver: s.ver + 1 }); } }));
+    const arts = [['m', 'Mal'], ['d', 'Geteilt'], ['md', 'Mal + Geteilt']];
+    v.arts = arts.map((a) => ({ t: a[1], cls: (cfg.art || 'md') === a[0] ? 'btn-on' : 'btn-soft', pick: () => { cfg.art = a[0]; self.save(); self.setState({ ver: s.ver + 1 }); } }));
     v.reihen = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => {
       const sel = self.sel.indexOf(n) >= 0, row = (op) => allKeys(op, [n]).map((k) => ({ bg: colors[status(st.items[k])] }));
       let g = 0; allKeys('m', [n]).concat(allKeys('d', [n])).forEach((k) => { if (status(st.items[k]) === 'gruen') g++; });
