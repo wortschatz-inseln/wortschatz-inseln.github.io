@@ -289,6 +289,7 @@ window.__Component = class Component extends DCLogic {
     this.tok++;
     this.zflag = false;
     this.firstIn = "";
+    this.keys = [];
     this.setState({ cur: k, input: "", tries: 0, msg: "", ok: null, answered: false, needNext: false, t0: Date.now(), ms: 0 });
   }
   press(key) {
@@ -297,6 +298,7 @@ window.__Component = class Component extends DCLogic {
     const now = Date.now(), lp = this._lp;
     this._lp = { k: key, t: now };
     if (lp && lp.k === key && now - lp.t < 90) return;
+    (this.keys = this.keys || []).push(key + "@" + (now - (s.t0 || now)));
     if (key === "OK") {
       this.submit();
       return;
@@ -320,7 +322,7 @@ window.__Component = class Component extends DCLogic {
       if (isFlip(s.input, x.ans)) {
         this.zflag = true;
         const a = String(x.ans);
-        this.setState({ tries: 1, ms, input: "", ok: false, msg: "Fast! Die Ziffern sind vertauscht. Wir sagen \u201E" + deWord(x.ans) + "\u201C, schreiben aber erst die " + a.charAt(0) + " (Zehner) und dann die " + a.charAt(1) + " (Einer)." });
+        this.setState({ tries: 1, ms, input: "", ok: false, msg: "Fast! Die Ziffern sind vertauscht. Vorne steht die " + a.charAt(0) + " (Zehner), danach die " + a.charAt(1) + " (Einer)." });
         return;
       }
       this.setState({ tries: 1, ms, input: "", ok: false, msg: s.input + " stimmt noch nicht. Denk noch einmal in Ruhe nach." });
@@ -337,6 +339,7 @@ window.__Component = class Component extends DCLogic {
       if (lg) {
         lg.i = this.lastIn || "";
         if (this.zflag) lg.z = 1;
+        lg.k = (this.keys || []).slice(-14).join(" ");
       }
     }
     r.cur = "";
@@ -352,7 +355,7 @@ window.__Component = class Component extends DCLogic {
         if (this.tok === tok) this.next();
       }, 1100);
     } else {
-      this.setState({ answered: true, ok: false, needNext: true, input: String(x.ans), msg: "Eingegeben: " + (this.lastIn || "") + ". Richtig ist " + x.txt + " = " + x.ans + ". Das \xFCben wir gleich noch einmal." });
+      this.setState({ answered: true, ok: false, needNext: true, msg: "Eingegeben: " + (this.lastIn || "") + ". Richtig ist " + x.txt + " = " + x.ans + ". Das \xFCben wir gleich noch einmal." });
     }
   }
   finish() {
