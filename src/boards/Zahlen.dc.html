@@ -356,7 +356,7 @@ class Component extends DCLogic {
     this.show(k);
   }
   show(k) {
-    this.tok++; this.zflag = false; this.firstIn = ''; this.keys = [];
+    this.tok++; this.zflag = false; this.firstIn = ''; this.keys = []; this.fresh = false;
     this.setState({ cur: k, input: '', tries: 0, msg: '', ok: null, answered: false, needNext: false, t0: Date.now(), ms: 0 });
   }
   press(key) {
@@ -368,7 +368,7 @@ class Component extends DCLogic {
     (this.keys = this.keys || []).push(key + '@' + (now - (s.t0 || now)));
     if (key === 'OK') { this.submit(); return; }
     let v = s.input;
-    if (key === 'DEL') v = v.slice(0, -1); else if (v.length < 3) v += key;
+    if (key === 'DEL') { v = v.slice(0, -1); this.fresh = false; } else { if (this.fresh) { v = ''; this.fresh = false; } if (v.length < 4) v += key; }
     this.setState({ input: v, ok: null, msg: s.tries ? s.msg : '' });
   }
   submit() {
@@ -379,10 +379,10 @@ class Component extends DCLogic {
     if (s.tries === 0) { this.firstIn = s.input; this.lastIn = s.input;
       if (isFlip(s.input, x.ans)) {
         this.zflag = true; const a = String(x.ans);
-        this.setState({ tries: 1, ms: ms, input: '', ok: false, msg: 'Fast! Die Ziffern sind vertauscht. Vorne steht die ' + a.charAt(0) + ' (Zehner), danach die ' + a.charAt(1) + ' (Einer).' });
+        this.fresh = true; this.setState({ tries: 1, ms: ms, ok: false, msg: 'Fast! Die Ziffern sind vertauscht. Vorne steht die ' + a.charAt(0) + ' (Zehner), danach die ' + a.charAt(1) + ' (Einer).' });
         return;
       }
-      this.setState({ tries: 1, ms: ms, input: '', ok: false, msg: s.input + ' stimmt noch nicht. Denk noch einmal in Ruhe nach.' }); return; }
+      this.fresh = true; this.setState({ tries: 1, ms: ms, ok: false, msg: s.input + ' stimmt noch nicht. Denk noch einmal in Ruhe nach.' }); return; }
     this.lastIn = (this.firstIn || '?') + ' > ' + s.input; this.done('w', ms);
   }
   done(outcome, ms) {

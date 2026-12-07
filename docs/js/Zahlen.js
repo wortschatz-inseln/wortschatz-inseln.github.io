@@ -290,6 +290,7 @@ window.__Component = class Component extends DCLogic {
     this.zflag = false;
     this.firstIn = "";
     this.keys = [];
+    this.fresh = false;
     this.setState({ cur: k, input: "", tries: 0, msg: "", ok: null, answered: false, needNext: false, t0: Date.now(), ms: 0 });
   }
   press(key) {
@@ -304,8 +305,16 @@ window.__Component = class Component extends DCLogic {
       return;
     }
     let v = s.input;
-    if (key === "DEL") v = v.slice(0, -1);
-    else if (v.length < 3) v += key;
+    if (key === "DEL") {
+      v = v.slice(0, -1);
+      this.fresh = false;
+    } else {
+      if (this.fresh) {
+        v = "";
+        this.fresh = false;
+      }
+      if (v.length < 4) v += key;
+    }
     this.setState({ input: v, ok: null, msg: s.tries ? s.msg : "" });
   }
   submit() {
@@ -322,10 +331,12 @@ window.__Component = class Component extends DCLogic {
       if (isFlip(s.input, x.ans)) {
         this.zflag = true;
         const a = String(x.ans);
-        this.setState({ tries: 1, ms, input: "", ok: false, msg: "Fast! Die Ziffern sind vertauscht. Vorne steht die " + a.charAt(0) + " (Zehner), danach die " + a.charAt(1) + " (Einer)." });
+        this.fresh = true;
+        this.setState({ tries: 1, ms, ok: false, msg: "Fast! Die Ziffern sind vertauscht. Vorne steht die " + a.charAt(0) + " (Zehner), danach die " + a.charAt(1) + " (Einer)." });
         return;
       }
-      this.setState({ tries: 1, ms, input: "", ok: false, msg: s.input + " stimmt noch nicht. Denk noch einmal in Ruhe nach." });
+      this.fresh = true;
+      this.setState({ tries: 1, ms, ok: false, msg: s.input + " stimmt noch nicht. Denk noch einmal in Ruhe nach." });
       return;
     }
     this.lastIn = (this.firstIn || "?") + " > " + s.input;
