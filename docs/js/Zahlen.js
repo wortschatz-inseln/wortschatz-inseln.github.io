@@ -279,6 +279,9 @@ window.__Component = class Component extends DCLogic {
   press(key) {
     const s = this.state;
     if (s.screen !== "round" || s.answered || !s.cur) return;
+    const now = Date.now(), lp = this._lp;
+    this._lp = { k: key, t: now };
+    if (lp && lp.k === key && now - lp.t < 90) return;
     if (key === "OK") {
       this.submit();
       return;
@@ -297,11 +300,12 @@ window.__Component = class Component extends DCLogic {
       return;
     }
     if (s.tries === 0) {
+      this.firstIn = s.input;
       this.lastIn = s.input;
       this.setState({ tries: 1, ms, input: "", ok: false, msg: s.input + " stimmt noch nicht. Denk noch einmal in Ruhe nach." });
       return;
     }
-    this.lastIn = s.input;
+    this.lastIn = (this.firstIn || "?") + " > " + s.input;
     this.done("w", ms);
   }
   done(outcome, ms) {
@@ -324,7 +328,7 @@ window.__Component = class Component extends DCLogic {
         if (this.tok === tok) this.next();
       }, 1100);
     } else {
-      this.setState({ answered: true, ok: false, needNext: true, input: String(x.ans), msg: x.txt + " = " + x.ans + ". Die Aufgabe \xFCben wir gleich noch einmal." });
+      this.setState({ answered: true, ok: false, needNext: true, input: String(x.ans), msg: "Eingegeben: " + (this.lastIn || "") + ". Richtig ist " + x.txt + " = " + x.ans + ". Das \xFCben wir gleich noch einmal." });
     }
   }
   finish() {
