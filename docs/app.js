@@ -322,6 +322,13 @@
       if (window.console) console.error(e);
     }
     window.addEventListener("resize", fit);
+    document.addEventListener("gesturestart", function(e) {
+      e.preventDefault();
+    });
+    try {
+      document.body.style.touchAction = "manipulation";
+    } catch (x) {
+    }
     window.addEventListener("orientationchange", function() {
       setTimeout(fit, 200);
     });

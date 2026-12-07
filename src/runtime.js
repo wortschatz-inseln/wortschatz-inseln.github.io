@@ -222,6 +222,8 @@
     render();
     try { if (comp.componentDidMount) comp.componentDidMount(); } catch (e) { if (window.console) console.error(e); }
     window.addEventListener('resize', fit);
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    try { document.body.style.touchAction = 'manipulation'; } catch (x) {}
     window.addEventListener('orientationchange', function () { setTimeout(fit, 200); });
     if (window.applicationCache) {
       window.applicationCache.addEventListener('updateready', function () {

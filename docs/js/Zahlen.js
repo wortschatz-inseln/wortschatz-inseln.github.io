@@ -2,6 +2,19 @@ const DAY = 864e5;
 const INTV = [0, 1, 3, 7, 21, 60];
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const dayOf = (t) => Math.floor(t / DAY);
+const UN = ["", "ein", "zwei", "drei", "vier", "f\xFCnf", "sechs", "sieben", "acht", "neun"];
+const TN = ["", "", "zwanzig", "drei\xDFig", "vierzig", "f\xFCnfzig", "sechzig", "siebzig", "achtzig", "neunzig"];
+const TEEN = ["zehn", "elf", "zw\xF6lf", "dreizehn", "vierzehn", "f\xFCnfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"];
+function deWord(n) {
+  if (n < 10) return UN[n] === "ein" ? "eins" : UN[n];
+  if (n < 20) return TEEN[n - 10];
+  if (n % 10 === 0) return TN[n / 10];
+  return UN[n % 10] + "und" + TN[Math.floor(n / 10)];
+}
+function isFlip(inp, ans) {
+  const a = String(ans);
+  return a.length === 2 && inp.length === 2 && a.charAt(0) !== a.charAt(1) && inp === a.charAt(1) + a.charAt(0);
+}
 function newStore() {
   return { v: 1, items: {}, rounds: [], log: [], days: [], cfg: { reihen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ops: { m: true, d: true, a: false, s: false }, weights: { m: 45, d: 45, a: 5, s: 5 }, size: 40, help: true }, round: null };
 }
@@ -274,6 +287,8 @@ window.__Component = class Component extends DCLogic {
   }
   show(k) {
     this.tok++;
+    this.zflag = false;
+    this.firstIn = "";
     this.setState({ cur: k, input: "", tries: 0, msg: "", ok: null, answered: false, needNext: false, t0: Date.now(), ms: 0 });
   }
   press(key) {
@@ -302,6 +317,12 @@ window.__Component = class Component extends DCLogic {
     if (s.tries === 0) {
       this.firstIn = s.input;
       this.lastIn = s.input;
+      if (isFlip(s.input, x.ans)) {
+        this.zflag = true;
+        const a = String(x.ans);
+        this.setState({ tries: 1, ms, input: "", ok: false, msg: "Fast! Die Ziffern sind vertauscht. Wir sagen \u201E" + deWord(x.ans) + "\u201C, schreiben aber erst die " + a.charAt(0) + " (Zehner) und dann die " + a.charAt(1) + " (Einer)." });
+        return;
+      }
       this.setState({ tries: 1, ms, input: "", ok: false, msg: s.input + " stimmt noch nicht. Denk noch einmal in Ruhe nach." });
       return;
     }
@@ -313,7 +334,10 @@ window.__Component = class Component extends DCLogic {
     resolve(this.store, r.ctx, s.cur, outcome, ms, Date.now());
     if (outcome !== "r") {
       const lg = this.store.log[this.store.log.length - 1];
-      if (lg) lg.i = this.lastIn || "";
+      if (lg) {
+        lg.i = this.lastIn || "";
+        if (this.zflag) lg.z = 1;
+      }
     }
     r.cur = "";
     this.save();
