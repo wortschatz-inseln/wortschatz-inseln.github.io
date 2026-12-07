@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# version 9c07908f2896f46e8cd9e198ff4a28d1
+# version d20408c17183e84280eb3ae3c2f4ae9a
 CACHE:
 index.html
 EchoHoehle.html
@@ -13,6 +13,7 @@ Mathe.html
 Sammelbuch.html
 Start.html
 Vokabeltrainer.html
+Zahlen.html
 app.css
 app.js
 assets/insel-hafen.png
@@ -48,6 +49,7 @@ js/Mathe.js
 js/Sammelbuch.js
 js/Start.js
 js/Vokabeltrainer.js
+js/Zahlen.js
 wsi.js
 NETWORK:
 *
