@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Sachaufgaben</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#0C7C74}a:hover{color:#075A54}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;cursor:pointer;text-decoration:none;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;transition:transform .08s ease, box-shadow .08s ease}
+.btn:active{transform:translateY(4px)}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.btn-violet{background:#5B3FC4;color:#fff;box-shadow:0 6px 0 #3B2A7A}
+.btn-violet:hover{color:#fff}
+.btn-sun{background:#FFB23D;color:#2A1F5C;box-shadow:0 6px 0 #D9840F}
+.btn-sun:hover{color:#2A1F5C}
+.btn-soft{background:#fff;color:#2A1F5C;border:2px solid #D5CCF2;box-shadow:0 4px 0 #D5CCF2}
+.btn-soft:hover{color:#2A1F5C;border-color:#B5A6E8}
+.card{cursor:pointer;font-family:inherit;color:#2A1F5C}
+.card:active{transform:translateY(3px)}
+a:focus-visible,button:focus-visible{outline:4px solid #2A1F5C;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1194px; height: 834px; box-sizing: border-box; padding: 20px 28px; display: flex; flex-direction: column; gap: 14px; background: #F1EDFF; font-family: 'Nunito', system-ui, sans-serif; color: #2A1F5C; overflow: hidden">
+
+  <sc-if value="{{ isHub }}" hint-placeholder-val="{{ true }}">
+    <header style="display: flex; align-items: center; gap: 18px; height: 64px; flex: none">
+      <a class="btn btn-soft" href="Zahlen.dc.html" style="height: 56px; padding: 0 18px; border-radius: 18px; font-size: 18px; box-sizing: border-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        Zurück
+      </a>
+      <div style="display: flex; flex-direction: column; flex: 1">
+        <h1 style="margin: 0; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.1">Sachaufgaben</h1>
+        <p style="margin: 0; font-size: 16px; color: #5A4E8C">Text lesen, passende Rechnung finden, ausrechnen, Lösung prüfen.</p>
+      </div>
+    </header>
+    <section style="flex: none; display: flex; gap: 14px">
+      <div style="flex: 1; background: #fff; border-radius: 28px; box-shadow: 0 6px 0 #D5CCF2; padding: 18px 24px; display: flex; align-items: center; gap: 20px">
+        <span style="font-size: 54px; line-height: 1">📝</span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 26px">Klassenarbeits-Training</span>
+          <span style="font-size: 16px; color: #5A4E8C; line-height: 1.3">Gemischte Sachaufgaben wie im Arbeitsheft: Eisdiele, Kino, Wechselgeld, Packungen teilen, Reicht das Geld? Die Zahlen sind jedes Mal anders.</span>
+        </div>
+        <button class="btn btn-violet" type="button" onClick="{{ startMix10 }}" style="height: 76px; padding: 0 34px; border-radius: 24px; font-size: 26px">10 Aufgaben</button>
+        <button class="btn btn-sun" type="button" onClick="{{ startMix20 }}" style="height: 76px; padding: 0 30px; border-radius: 24px; font-size: 24px">20 Aufgaben</button>
+      </div>
+    </section>
+    <section style="flex: 1; min-height: 0; background: #fff; border-radius: 28px; box-shadow: 0 6px 0 #D5CCF2; padding: 16px 22px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+      <h2 style="margin: 0; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 22px">Oder gezielt eine Aufgabenart üben</h2>
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; min-height: 0">
+        <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="7">
+          <li style="display: flex; min-height: 0">
+            <button class="card" type="button" onClick="{{ k.go }}" style="flex: 1; text-align: left; border-radius: 18px; background: {{ k.bg }}; border: 3px solid #D5CCF2; box-shadow: 0 4px 0 #D5CCF2; padding: 8px 14px; display: flex; align-items: center; gap: 12px">
+              <span style="font-size: 32px">{{ k.ic }}</span>
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+                <span style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 19px">{{ k.t }}</span>
+                <span style="font-size: 14px; color: #5A4E8C; line-height: 1.25">{{ k.d }}</span>
+              </span>
+              <span style="font-weight: 800; font-size: 16px; color: #5B3FC4; white-space: nowrap">{{ k.stat }}</span>
+            </button>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isRound }}" hint-placeholder-val="{{ false }}">
+    <header style="display: flex; align-items: center; gap: 18px; height: 56px; flex: none">
+      <button class="btn btn-soft" type="button" onClick="{{ quit }}" style="height: 52px; padding: 0 18px; border-radius: 18px; font-size: 17px; box-sizing: border-box">Beenden</button>
+      <div style="flex: 1; height: 16px; border-radius: 999px; background: #DCD3F7; overflow: hidden"><div style="width: {{ pct }}%; height: 100%; background: #5B3FC4; border-radius: 999px"></div></div>
+      <span style="font-weight: 800; font-size: 20px; min-width: 90px; text-align: right">{{ counter }}</span>
+    </header>
+    <main style="flex: 1; display: flex; gap: 20px; min-height: 0">
+      <section aria-live="polite" style="flex: 1; min-width: 0; background: #fff; border-radius: 32px; box-shadow: 0 8px 0 #D5CCF2; padding: 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+        <div style="display: flex; gap: 14px; align-items: flex-start; flex: none">
+          <p style="flex: 1; margin: 0; border: 2px solid #8E83BD; border-radius: 10px; padding: 12px 16px; font-family: 'Andika', system-ui, sans-serif; font-size: 22px; line-height: 1.4; background: #FBFAFF">{{ text }}</p>
+          <sc-if value="{{ hasList }}" hint-placeholder-val="{{ false }}">
+            <div style="width: 250px; flex: none; border: 2px solid #8E83BD; border-radius: 10px; padding: 8px 14px; background: #FFF8E5; box-sizing: border-box">
+              <div style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 20px; margin-bottom: 4px">{{ listTitle }}</div>
+              <sc-for list="{{ listRows }}" as="r" hint-placeholder-count="4">
+                <div style="display: flex; justify-content: space-between; font-family: 'Andika', system-ui, sans-serif; font-size: 18px; line-height: 1.5"><span>{{ r.a }}</span><span style="font-weight: 700">{{ r.b }}</span></div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <sc-for list="{{ doneLines }}" as="d" hint-placeholder-count="1">
+          <div style="flex: none; font-size: 17px; font-weight: 700; color: #2E7D46; background: #E3F5E8; border-radius: 10px; padding: 4px 12px">✓ {{ d.t }}</div>
+        </sc-for>
+        <p style="flex: none; margin: 4px 0 0; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.25">{{ q }}</p>
+        <sc-if value="{{ isNum }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: none; display: flex; align-items: center; gap: 14px">
+            <div style="min-width: 220px; height: 84px; box-sizing: border-box; padding: 0 26px; border-radius: 22px; border: 5px solid {{ boxBd }}; background: {{ boxBg }}; display: flex; align-items: center; justify-content: center; font-family: 'Andika', system-ui, sans-serif; font-weight: 700; font-size: 52px">{{ shown }}</div>
+            <span style="font-family: 'Andika', system-ui, sans-serif; font-weight: 700; font-size: 34px">{{ unit }}</span>
+          </div>
+        </sc-if>
+        <p style="flex: none; margin: 0; min-height: 56px; font-size: 22px; font-weight: 800; color: {{ msgColor }}; line-height: 1.3">{{ msg }}</p>
+        <sc-if value="{{ needNext }}" hint-placeholder-val="{{ false }}">
+          <div><button class="btn btn-violet" type="button" onClick="{{ next }}" style="height: 66px; padding: 0 52px; border-radius: 22px; font-size: 26px">Weiter</button></div>
+        </sc-if>
+      </section>
+      <section aria-label="Antworten" style="width: 380px; flex: none; background: #E4DCFA; border-radius: 28px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; align-self: stretch">
+        <sc-if value="{{ isChoice }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ opts }}" as="o" hint-placeholder-count="3">
+            <button type="button" onClick="{{ o.pick }}" style="flex: 1; min-height: 0; padding: 8px 16px; border-radius: 20px; border: 4px solid {{ o.bd }}; border-bottom-width: 8px; background: {{ o.bg }}; color: #2A1F5C; opacity: {{ o.op }}; font-family: 'Andika', system-ui, sans-serif; font-size: {{ o.fs }}; font-weight: 700; line-height: 1.25; cursor: pointer">{{ o.t }}</button>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ isNum }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ padRows }}" as="row" hint-placeholder-count="4">
+            <div style="display: flex; gap: 10px; flex: 1; min-height: 0">
+              <sc-for list="{{ row.keys }}" as="k" hint-placeholder-count="3">
+                <button type="button" onClick="{{ k.press }}" style="flex: 1; min-height: 0; min-width: 0; padding: 0; border-radius: 20px; border: none; border-bottom: 6px solid {{ k.edge }}; background: {{ k.bg }}; color: {{ k.fg }}; font-family: 'Andika', system-ui, sans-serif; font-size: {{ k.size }}; font-weight: 700; cursor: pointer">{{ k.l }}</button>
+              </sc-for>
+            </div>
+          </sc-for>
+        </sc-if>
+      </section>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <main style="flex: 1; display: flex; align-items: center; justify-content: center">
+      <section style="width: 820px; background: #fff; border-radius: 36px; box-shadow: 0 10px 0 #D5CCF2; padding: 36px 44px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+        <span style="font-size: 80px; line-height: 1">🏅</span>
+        <h2 style="margin: 0; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 40px">Geschafft!</h2>
+        <p style="margin: 0; font-size: 22px; font-weight: 700">{{ sumLine }}</p>
+        <sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 19px; color: #5A4E8C; line-height: 1.35">Hier brauchst du noch ein bisschen Übung: <strong>{{ openText }}</strong></p>
+        </sc-if>
+        <div style="display: flex; gap: 14px; margin-top: 10px">
+          <button class="btn btn-violet" type="button" onClick="{{ again }}" style="height: 72px; padding: 0 36px; border-radius: 24px; font-size: 24px">Noch eine Runde</button>
+          <button class="btn btn-soft" type="button" onClick="{{ toHub }}" style="height: 72px; padding: 0 36px; border-radius: 24px; font-size: 24px; box-sizing: border-box">Zurück</button>
+        </div>
+      </section>
+    </main>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1194,"height":834}}'>
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pk = (a) => a[ri(0, a.length - 1)];
+function shuf(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+const fc = (c) => { const e = Math.floor(c / 100), r = c % 100; return r === 0 ? String(e) : e + ',' + (r < 10 ? '0' : '') + r; };
+const E = (c) => fc(c) + ' €';
+const PEOPLE = [
+  { n: 'Hebat', f: 1 }, { n: 'Mia', f: 1 }, { n: 'Sama', f: 1 }, { n: 'Elif', f: 1 }, { n: 'Lena', f: 1 }, { n: 'Talea', f: 1 },
+  { n: 'Leon', f: 0 }, { n: 'Paul', f: 0 }, { n: 'Ben', f: 0 }, { n: 'Noah', f: 0 }, { n: 'Leander', f: 0 }, { n: 'Attal', f: 0 }
+];
+const person = () => { const p = pk(PEOPLE); return { n: p.n, f: p.f, pos: p.f ? 'ihren' : 'seinen', fr: p.f ? 'Freundinnen' : 'Freunden', er: p.f ? 'Sie' : 'Er' }; };
+
+/* Auswahlschritt: richtige Antwort + Ablenker, gemischt */
+function mkChoice(q, right, wrongs, fs) {
+  const ws = []; wrongs.forEach((w) => { if (w !== right && ws.indexOf(w) < 0) ws.push(w); });
+  const all = shuf([right].concat(ws.slice(0, 2)));
+  return { t: 'c', q: q, opts: all, c: all.indexOf(right), fs: fs || '28px' };
+}
+/* Zahlenschritt; cents=true: Betrag in Cent gespeichert */
+const mkNum = (q, a, unit, cents) => ({ t: 'n', q: q, a: a, unit: unit, cents: !!cents });
+
+/* ---- Aufgabenarten ---- */
+function gMul() {
+  const P = person(), n = ri(2, 5), g = n + 1, sc = ri(0, 2);
+  if (sc === 2) {
+    const k = ri(5, 10), pc = pk([40, 50, 60, 80]);
+    return { kind: 'mul', text: P.n + ' kauft ' + k + ' Brötchen für die Familie. Ein Brötchen kostet ' + E(pc) + '.', steps: [
+      mkChoice('Welche Rechnung passt zur Frage? Wie viel Euro kosten alle Brötchen?', k + ' · ' + E(pc), [k + ' + ' + E(pc), E(pc) + ' : ' + k]),
+      mkNum('Wie viel Euro kosten alle Brötchen?', k * pc, '€', true)] };
+  }
+  const p = ri(4, 9), q = ri(2, 4);
+  const text = sc === 0
+    ? P.n + ' geht mit ' + P.pos + ' ' + n + ' ' + P.fr + ' ins Kino. Der Eintritt kostet für ein Kind ' + p + ' €. Eine Tüte Popcorn kostet ' + q + ' €.'
+    : P.n + ' fährt mit ' + P.pos + ' ' + n + ' ' + P.fr + ' ins Schwimmbad. Eine Eintrittskarte kostet ' + p + ' €. Ein Eis kostet ' + q + ' €.';
+  return { kind: 'mul', text: text, steps: [
+    mkChoice('Welche Rechnung passt zur Frage? Wie viel Euro kostet der Eintritt für alle zusammen?', g + ' · ' + p + ' €', [g + ' + ' + p + ' € + ' + q + ' €', p + ' € + ' + q + ' €']),
+    mkNum('Wie viel Euro kostet der Eintritt für alle zusammen?', g * p * 100, '€', true)] };
+}
+function gAdd() {
+  const P = person(), a = ri(5, 9), b = ri(3, 6), c = ri(1, 4), S = pk([20, 20, 50]), sc = ri(0, 2);
+  const text = sc === 0
+    ? P.n + ' geht ins Kino. Der Eintritt kostet ' + a + ' €. ' + P.er + ' kauft sich eine große Tüte Popcorn für ' + b + ' € und eine Apfelschorle für ' + c + ' €. ' + P.er + ' bezahlt mit einem ' + S + ' €-Schein.'
+    : sc === 1
+    ? P.n + ' geht ins Schwimmbad. Der Eintritt kostet ' + a + ' €. ' + P.er + ' kauft sich Pommes für ' + b + ' € und ein Eis für ' + c + ' €. ' + P.er + ' bezahlt mit einem ' + S + ' €-Schein.'
+    : P.n + ' geht in den Zoo. Der Eintritt kostet ' + a + ' €. ' + P.er + ' kauft sich ein Tierheft für ' + b + ' € und Futter für ' + c + ' €. ' + P.er + ' bezahlt mit einem ' + S + ' €-Schein.';
+  return { kind: 'add', text: text, steps: [
+    mkChoice('Welche Rechnung passt zur Frage? Wie viel Euro muss ' + P.n + ' bezahlen?', a + ' € + ' + b + ' € + ' + c + ' €', [a + ' € + ' + b + ' € + ' + c + ' € + ' + S + ' €', '2 · ' + b + ' €']),
+    mkNum('Wie viel Euro muss ' + P.n + ' bezahlen?', (a + b + c) * 100, '€', true)] };
+}
+function gDiv() {
+  const k = ri(2, 6), u = ri(2, 9), Pz = k * u, th = pk([['T-Shirts', 'ein T-Shirt'], ['Stifte', 'ein Stift'], ['Bälle', 'ein Ball'], ['Hefte', 'ein Heft'], ['Trinkflaschen', 'eine Trinkflasche']]);
+  const who = pk(['Frau Schneider', 'Herr Yilmaz', 'Frau Weber', 'Herr Kaya', 'Frau Sommer']);
+  return { kind: 'div', text: who + ' kauft eine ' + k + 'er-Packung ' + th[0] + '. Die Packung kostet ' + Pz + ' €. Alle ' + th[0] + ' sind gleich teuer.', steps: [
+    mkChoice('Welche Rechnung passt zur Frage? Wie viel Euro kostet ' + th[1] + '?', Pz + ' € : ' + k, [k + ' · ' + Pz + ' €', Pz + ' € + ' + k]),
+    mkNum('Wie viel Euro kostet ' + th[1] + '?', u * 100, '€', true)] };
+}
+function gChange() {
+  const P = person(), a = ri(8, 18), b = ri(2, 7), S = pk([50, 50, 20]);
+  const x = a + b >= S ? S - 5 : 0;
+  const A = x ? ri(6, 9) : a, B = x ? ri(3, 6) : b;
+  const it = pk([['ein Buch', 'Stifte'], ['ein Puzzle', 'Karten'], ['ein Spiel', 'Sticker']]);
+  return { kind: 'change', text: P.n + ' kauft ' + it[0] + ' für ' + A + ' € und ' + it[1] + ' für ' + B + ' €. ' + P.er + ' bezahlt mit einem ' + S + ' €-Schein.', steps: [
+    mkChoice('Welche Rechnung passt zur Frage? Wie viel Euro bekommt ' + P.n + ' zurück?', S + ' € − ' + A + ' € − ' + B + ' €', [A + ' € + ' + B + ' € + ' + S + ' €', A + ' € + ' + B + ' €']),
+    mkNum('Wie viel Euro bekommt ' + P.n + ' zurück?', (S - A - B) * 100, '€', true)] };
+}
+function gReicht() {
+  const P = person(), n = ri(3, 7), g = n + 1;
+  const it = pk([['ein Spagetti-Eis', 6, 'zum Eisessen'], ['eine Pizza', 7, 'zum Pizzaessen'], ['einen Burger', 5, 'zum Burgeressen'], ['ein Stück Torte', 4, 'zum Kaffeetrinken']]);
+  const cost = g * it[1], M = Math.max(10, Math.round((cost + pk([-10, -6, -3, 3, 4, 6, 8, 10])) / 5) * 5), diff0 = M - cost, M2 = diff0 === 0 ? M + 5 : M, diff = M2 - cost;
+  const right = diff >= 0 ? 'Ja, das Geld reicht. Es bleiben ' + diff + ' € übrig.' : 'Nein, das Geld reicht nicht.';
+  const wr = [];
+  if (diff >= 0) { wr.push('Nein, das Geld reicht nicht.'); wr.push('Ja, das Geld reicht. Es bleiben ' + (diff + pk([2, 4, 5, 10])) + ' € übrig.'); }
+  else { wr.push('Ja, das Geld reicht. Es bleiben ' + pk([2, 4, 5, 10]) + ' € übrig.'); wr.push('Ja, das Geld reicht. Es bleiben ' + pk([1, 3, 6]) + ' € übrig.'); }
+  return { kind: 'reicht', text: 'An ' + (P.f ? 'ihrem' : 'seinem') + ' Geburtstag lädt ' + P.n + ' ' + n + ' Freunde ' + it[2] + ' ein. Alle Kinder bekommen ' + it[0] + ' für ' + it[1] + ' €. Die Mutter von ' + P.n + ' hat ' + M2 + ' € dabei. Reicht das Geld?', steps: [
+    mkNum('Wie viele Kinder essen insgesamt?', g, 'Kinder', false),
+    mkNum('Wie viel Euro kostet das Essen für alle Kinder?', cost * 100, '€', true),
+    mkChoice('Welche Antwort stimmt?', right, wr, '24px')] };
+}
+const ICE = () => { const k = pk([100, 100, 120, 150]); return { k: k, sah: 50, sp: pk([5, 6, 6, 7]), sb: pk([6, 7, 7, 8]), name: pk(['Dolomiti', 'Venezia', 'Bella Italia', 'Sonnenschein', 'Gelato']) }; };
+const iceList = (I) => ({ listTitle: 'Eisdiele ' + I.name, listRows: [{ a: '1 Kugel', b: E(I.k) }, { a: 'Sahne', b: '+ ' + E(I.sah) }, { a: 'Spagetti-Eis', b: E(I.sp * 100) }, { a: 'Schokobecher', b: E(I.sb * 100) }] });
+function gEis() {
+  const A = pk(PEOPLE.filter((p) => p.f)), B = pk(PEOPLE.filter((p) => p.f && p.n !== A.n)), I = ICE(), t = pk([8, 10, 12, 15]), d = pk([2, 3]), M = pk([5, 6, 7, 8]);
+  const tz = pk(['Nachmittag', 'Vormittag']);
+  const text = A.n + ' und ihre Freundin ' + B.n + ' fahren am ' + tz + ' mit ihren Rollern zur Eisdiele. Sie benötigen ' + t + ' Minuten für den Hinweg. Jedes Mädchen hat ' + M + ' € Taschengeld dabei. ' + A.n + ' kauft sich ein Eis mit drei Kugeln. ' + B.n + ' kauft sich ein Eis mit zwei Kugeln und Sahne. Auf dem Rückweg sind sie ' + d + ' Minuten schneller als auf dem Hinweg.';
+  const pool = [
+    mkChoice('Wann fahren ' + A.n + ' und ' + B.n + ' zur Eisdiele?', 'am ' + tz, ['am ' + (tz === 'Nachmittag' ? 'Vormittag' : 'Nachmittag'), 'am Abend']),
+    mkNum('Wie viel Euro Taschengeld hat jedes Mädchen dabei?', M * 100, '€', true),
+    mkNum('Wie viel Euro kostet eine Kugel Eis?', I.k, '€', true),
+    mkNum('Wie viel Euro kostet das Eis von ' + A.n + '?', 3 * I.k, '€', true),
+    mkNum('Wie viel Euro kostet das Eis von ' + B.n + '?', 2 * I.k + I.sah, '€', true),
+    mkNum('Wie lange brauchen die Mädchen für den Rückweg?', t - d, 'Min.', false),
+    mkNum('Wie viel Euro hat ' + A.n + ' nach dem Eiskauf noch?', M * 100 - 3 * I.k, '€', true)
+  ];
+  return Object.assign({ kind: 'eis', text: text, hasList: true, steps: shuf(pool).slice(0, 4) }, iceList(I));
+}
+function gBest() {
+  const P = pk(PEOPLE.filter((p) => !p.f)), I = ICE(), n = pk([2, 3]);
+  const text = P.n + ' geht mit seinem Vater und seiner Oma in die Eisdiele ' + I.name + '. Der Vater bestellt ein Spagetti-Eis, ' + P.n + ' einen Schokobecher. Die Oma möchte nur eine Portion Eis mit ' + n + ' Kugeln. Wie viel Geld müssen sie insgesamt bezahlen?';
+  const kg = n === 2 ? '2 · ' + E(I.k) : '3 · ' + E(I.k), tot = I.sp * 100 + I.sb * 100 + n * I.k;
+  return Object.assign({ kind: 'best', text: text, hasList: true, steps: [
+    mkChoice('Welche Rechnung passt zur Frage?', E(I.sp * 100) + ' + ' + E(I.sb * 100) + ' + ' + kg, [E(I.sp * 100) + ' + ' + E(I.sb * 100) + ' − ' + kg, E(I.sp * 100) + ' + ' + E(I.sb * 100) + ' + ' + E(I.k)], '25px'),
+    mkNum('Wie viel Euro müssen sie insgesamt bezahlen?', tot, '€', true)] }, iceList(I));
+}
+const KINDS = [
+  { id: 'mul', ic: '🎟️', t: 'Mal-Rechnung finden', d: 'Eintritt oder Brötchen für alle zusammen', gen: gMul },
+  { id: 'add', ic: '🍿', t: 'Zusammenrechnen', d: 'Eintritt + Popcorn + Getränk', gen: gAdd },
+  { id: 'div', ic: '👕', t: 'Packung teilen', d: 'Was kostet eins aus der Packung?', gen: gDiv },
+  { id: 'change', ic: '💶', t: 'Wechselgeld', d: 'Mit einem Schein bezahlen: Was kommt zurück?', gen: gChange },
+  { id: 'reicht', ic: '🎂', t: 'Reicht das Geld?', d: 'Geburtstag: alle Kinder bezahlen, Geld prüfen', gen: gReicht },
+  { id: 'eis', ic: '🍦', t: 'Eisdiele: Text und Preisliste', d: 'Wichtige Infos finden, mehrere Fragen lösen', gen: gEis },
+  { id: 'best', ic: '🍨', t: 'Bestellung', d: 'Preise aus der Karte zusammenrechnen', gen: gBest }
+];
+const KGEN = {}; KINDS.forEach((k) => { KGEN[k.id] = k.gen; });
+
+function newStore() { return { v: 1, kinds: {}, rounds: 0 }; }
+const parseNum = (s) => { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? null : v; };
+const sameNum = (st, inp) => { const v = parseNum(inp); if (v === null) return false; return st.cents ? Math.round(v * 100) === st.a : v === st.a; };
+const fmtAns = (st) => st.cents ? fc(st.a) : String(st.a);
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.store = this.load();
+    this.tasks = []; this.ti = 0; this.si = 0; this.tok = 0; this.fresh = false; this.off = []; this.res = { ok: 0, bad: 0, open: [] };
+    this.state = { screen: 'hub', input: '', tries: 0, msg: '', ok: null, answered: false, needNext: false, ver: 0, cho: -1 };
+  }
+  load() {
+    try { const o = JSON.parse(window.localStorage.getItem('wsi.sach.v1') || 'null'); if (o && o.kinds) return o; } catch (e) {}
+    return newStore();
+  }
+  save() { try { window.localStorage.setItem('wsi.sach.v1', JSON.stringify(this.store)); } catch (e) {} }
+  componentDidMount() {
+    this._kd = (e) => {
+      if (this.state.screen !== 'round' || this.cur().t !== 'n') return;
+      const k = e.key;
+      if ((k >= '0' && k <= '9' && k.length === 1) || k === ',') this.press(k);
+      else if (k === 'Backspace') this.press('DEL');
+      else if (k === 'Enter') { if (this.state.needNext) this.next(); else this.press('OK'); }
+      else return;
+      if (e.preventDefault) e.preventDefault();
+    };
+    document.addEventListener('keydown', this._kd);
+  }
+  cur() { const t = this.tasks[this.ti]; return t ? t.steps[this.si] : { t: 'n', q: '', a: 0, unit: '' }; }
+  /* ---- Runde ---- */
+  pickKinds(n, only) {
+    if (only) { const a = []; for (let i = 0; i < n; i++) a.push(only); return a; }
+    const out = []; let last = '';
+    for (let i = 0; i < n; i++) {
+      const w = KINDS.map((k) => { const s = this.store.kinds[k.id] || { n: 0, ok: 0 }; const rate = s.n ? 1 - s.ok / s.n : 0.5; return k.id === last ? 0 : 1 + rate * 2; });
+      let tot = 0; w.forEach((x) => { tot += x; }); let r = Math.random() * tot, idx = 0;
+      for (let j = 0; j < w.length; j++) { r -= w[j]; if (r <= 0) { idx = j; break; } }
+      last = KINDS[idx].id; out.push(last);
+    }
+    return out;
+  }
+  start(n, only) {
+    this.tasks = this.pickKinds(n, only).map((id) => { const t = KGEN[id](); t.fail = false; return t; });
+    this.only = only || ''; this.n = n; this.ti = 0; this.si = 0; this.res = { ok: 0, bad: 0, open: [] };
+    this.tok++; this.setStep(); this.setState({ screen: 'round' });
+  }
+  setStep() { this.fresh = false; this.off = []; this.setState({ input: '', tries: 0, msg: '', ok: null, answered: false, needNext: false, cho: -1, ver: this.state.ver + 1 }); }
+  quit() { this.tok++; this.setState({ screen: 'hub' }); }
+  press(key) {
+    const s = this.state;
+    if (s.screen !== 'round' || s.answered || this.cur().t !== 'n') return;
+    const now = Date.now(), lp = this._lp; this._lp = { k: key, t: now };
+    if (lp && lp.k === key && now - lp.t < 90) return;
+    if (key === 'OK') { this.submit(); return; }
+    let v = s.input;
+    if (key === 'DEL') { v = v.slice(0, -1); this.fresh = false; }
+    else {
+      if (this.fresh) { v = ''; this.fresh = false; }
+      if (key === ',') { if (v.indexOf(',') < 0 && v.length > 0 && v.length < 5) v += ','; }
+      else if (v.length < 6) v += key;
+    }
+    this.setState({ input: v, ok: null, msg: s.tries ? s.msg : '' });
+  }
+  submit() {
+    const s = this.state, st = this.cur();
+    if (!s.input) return;
+    if (sameNum(st, s.input)) { this.right(); return; }
+    this.tasks[this.ti].fail = true;
+    if (s.tries === 0) { this.fresh = true; this.setState({ tries: 1, ok: false, msg: s.input + ' stimmt noch nicht. Lies die Aufgabe noch einmal und rechne in Ruhe.' }); return; }
+    this.setState({ answered: true, ok: false, needNext: true, msg: 'Richtig ist ' + fmtAns(st) + (st.unit ? ' ' + st.unit : '') + '. Das üben wir gleich noch einmal.' });
+  }
+  pickOpt(i) {
+    const s = this.state, st = this.cur();
+    if (s.answered || st.t !== 'c' || this.off.indexOf(i) >= 0) return;
+    if (i === st.c) { this.setState({ cho: i }); this.right(); return; }
+    this.tasks[this.ti].fail = true;
+    if (s.tries === 0) { this.off.push(i); this.setState({ tries: 1, ok: false, msg: 'Das passt noch nicht. Was wird gefragt? Lies noch einmal.' }); return; }
+    this.setState({ answered: true, ok: false, needNext: true, cho: st.c, msg: 'Richtig ist: ' + st.opts[st.c] });
+  }
+  right() {
+    const tok = this.tok, s = this.state;
+    this.setState({ answered: true, ok: true, msg: s.tries ? 'Geschafft!' : pk(['Richtig!', 'Genau!', 'Super!', 'Stimmt!']) });
+    setTimeout(() => { if (this.tok === tok) this.next(); }, s.tries ? 1000 : 600);
+  }
+  next() {
+    const t = this.tasks[this.ti], st = t.steps[this.si];
+    st.done = st.t === 'c' ? st.opts[st.c] : st.q.replace(/\?$/, '') + ': ' + fmtAns(st) + (st.unit ? ' ' + st.unit : '');
+    this.si++;
+    if (this.si >= t.steps.length) {
+      const k = this.store.kinds[t.kind] || (this.store.kinds[t.kind] = { n: 0, ok: 0 });
+      k.n++; if (!t.fail) k.ok++;
+      if (t.fail) { this.res.bad++; const nm = KINDS.filter((x) => x.id === t.kind)[0].t; if (this.res.open.indexOf(nm) < 0) this.res.open.push(nm); } else this.res.ok++;
+      this.ti++; this.si = 0;
+      if (this.ti >= this.tasks.length) { this.store.rounds++; this.save(); this.tok++; this.setState({ screen: 'done' }); return; }
+      this.save();
+    }
+    this.tok++; this.setStep();
+  }
+  renderVals() {
+    const s = this.state, self = this, st = this.store, v = {};
+    v.isHub = s.screen === 'hub'; v.isRound = s.screen === 'round'; v.isDone = s.screen === 'done';
+    v.startMix10 = () => self.start(10); v.startMix20 = () => self.start(20);
+    v.kinds = KINDS.map((k) => { const x = st.kinds[k.id]; return { ic: k.ic, t: k.t, d: k.d, bg: '#FBFAFF', stat: x ? x.ok + ' von ' + x.n + ' gleich richtig' : 'neu', go: () => self.start(8, k.id) }; });
+    const t = this.tasks[this.ti] || { text: '', steps: [{ t: 'n', q: '', a: 0, unit: '' }] }, cur = this.cur();
+    v.text = t.text; v.hasList = !!t.hasList; v.listTitle = t.listTitle || ''; v.listRows = t.listRows || [];
+    v.q = cur.q; v.isChoice = cur.t === 'c'; v.isNum = cur.t === 'n';
+    v.doneLines = t.steps.slice(0, this.si).filter((x) => x.done).map((x) => ({ t: x.done }));
+    v.counter = Math.min(this.ti + 1, this.tasks.length) + ' / ' + this.tasks.length;
+    v.pct = this.tasks.length ? Math.round(this.ti / this.tasks.length * 100) : 0;
+    v.shown = s.input || ' '; v.unit = cur.unit || '';
+    v.boxBd = s.ok === true ? '#3FAE5B' : (s.ok === false ? '#E5484D' : '#D5CCF2');
+    v.boxBg = s.ok === true ? '#E3F5E8' : (s.ok === false ? '#FDE7E5' : '#FAF8FF');
+    v.msg = s.msg; v.msgColor = s.ok === true ? '#2E7D46' : (s.ok === false ? '#B34700' : '#5A4E8C');
+    v.needNext = s.needNext; v.next = () => self.next(); v.quit = () => self.quit();
+    v.opts = (cur.opts || []).map((o, i) => {
+      const off = self.off.indexOf(i) >= 0, good = s.answered && i === cur.c && (s.ok === true || s.needNext);
+      return { t: o, fs: cur.fs || '28px', pick: () => self.pickOpt(i), op: off ? '0.45' : '1', bg: good ? '#E3F5E8' : (off ? '#FDE7E5' : '#fff'), bd: good ? '#3FAE5B' : (off ? '#E5484D' : '#C9BEEF') };
+    });
+    const key = (l, press, bg, fg, edge, size) => ({ l: l, press: press, bg: bg, fg: fg, edge: edge, size: size || '40px' });
+    const dig = (d) => key(d, () => self.press(d), '#fff', '#2A1F5C', '#C9BEEF');
+    v.padRows = [
+      { keys: [dig('7'), dig('8'), dig('9')] }, { keys: [dig('4'), dig('5'), dig('6')] }, { keys: [dig('1'), dig('2'), dig('3')] },
+      { keys: [key('⌫', () => self.press('DEL'), '#FDE7E5', '#9B1C1C', '#E5A3A3', '34px'), dig('0'), dig(',')] },
+      { keys: [key('OK', () => self.press('OK'), '#5B3FC4', '#fff', '#3B2A7A', '34px')] }
+    ];
+    const r = this.res;
+    v.sumLine = this.tasks.length + ' Aufgaben: ' + r.ok + ' ohne Fehler, ' + r.bad + ' mit Fehlern.';
+    v.hasOpen = r.open.length > 0; v.openText = r.open.join(', ');
+    v.again = () => self.start(self.n, self.only); v.toHub = () => self.quit();
+    return v;
+  }
+}
+</script>
+</body>
+</html>
