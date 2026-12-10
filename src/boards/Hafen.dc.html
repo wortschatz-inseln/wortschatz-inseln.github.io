@@ -46,39 +46,29 @@ a:focus-visible,button:focus-visible{outline:4px solid #10304A;outline-offset:4p
   <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-content: start; flex: 1">
     <sc-for list="{{ themes }}" as="t" hint-placeholder-count="11">
       <li style="display: flex">
-        <sc-if value="{{ t.isToday }}" hint-placeholder-val="{{ false }}">
-          <a class="card today" href="Vokabeltrainer.dc.html" style="flex: 1; height: 150px; box-sizing: border-box; border-radius: 26px; background: #FFF4D6; border: 3px solid #FFC23D; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: #10304A">
-            <span style="display: flex; justify-content: space-between; align-items: center">
-              <span style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 25px">{{ t.en }}</span>
-              <span style="background: #10304A; color: #fff; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 4px 12px; border-radius: 999px">Heute</span>
-            </span>
-            <span style="font-size: 16px; font-weight: 700; color: #3E5A6E">{{ t.de }}</span>
-            <span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800">
-              <span style="flex: 1; height: 12px; border-radius: 999px; background: #F3E2B5; overflow: hidden"><span style="display: block; height: 12px; width: {{ t.width }}; background: #D99A12; border-radius: 999px"></span></span>
-              {{ t.count }}
-            </span>
-          </a>
-        </sc-if>
         <sc-if value="{{ t.isOpen }}" hint-placeholder-val="{{ true }}">
-          <div class="card" style="flex: 1; height: 150px; box-sizing: border-box; border-radius: 26px; background: #fff; border: 3px solid {{ t.border }}; box-shadow: 0 5px 0 #C9DDE4; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between">
-            <span style="display: flex; justify-content: space-between; align-items: center">
+          <a class="card {{ t.cls }}" href="{{ t.href }}" onClick="{{ t.go }}" style="flex: 1; height: 150px; box-sizing: border-box; border-radius: 26px; background: {{ t.bg }}; border: 3px solid {{ t.border }}; box-shadow: 0 5px 0 {{ t.shadow }}; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: #10304A">
+            <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
               <span style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 23px">{{ t.en }}</span>
               <sc-if value="{{ t.isDone }}" hint-placeholder-val="{{ false }}">
-                <span aria-label="geschafft" style="width: 30px; height: 30px; border-radius: 50%; background: #0C7C74; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+                <span aria-label="geschafft" style="width: 30px; height: 30px; border-radius: 50%; background: #0C7C74; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+              </sc-if>
+              <sc-if value="{{ t.isToday }}" hint-placeholder-val="{{ false }}">
+                <span style="background: #10304A; color: #fff; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 4px 12px; border-radius: 999px; flex: none">Heute</span>
               </sc-if>
             </span>
             <span style="font-size: 16px; font-weight: 700; color: #3E5A6E">{{ t.de }}</span>
             <span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800">
-              <span style="flex: 1; height: 12px; border-radius: 999px; background: #E4EDF1; overflow: hidden"><span style="display: block; height: 12px; width: {{ t.width }}; background: #0C7C74; border-radius: 999px"></span></span>
+              <span style="flex: 1; height: 12px; border-radius: 999px; background: #E4EDF1; overflow: hidden"><span style="display: block; height: 12px; width: {{ t.width }}; background: {{ t.bar }}; border-radius: 999px"></span></span>
               {{ t.count }}
             </span>
-          </div>
+          </a>
         </sc-if>
         <sc-if value="{{ t.isLocked }}" hint-placeholder-val="{{ false }}">
           <div class="card" style="flex: 1; height: 150px; box-sizing: border-box; border-radius: 26px; background: #EEF3F6; border: 3px dashed #B8CCD6; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between">
             <span style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 23px; color: #3E5A6E">{{ t.en }}</span>
             <span style="font-size: 16px; font-weight: 700; color: #3E5A6E">{{ t.de }}</span>
-            <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #3E5A6E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>ab Klasse 4</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #3E5A6E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>{{ t.lockText }}</span>
           </div>
         </sc-if>
       </li>
@@ -87,41 +77,59 @@ a:focus-visible,button:focus-visible{outline:4px solid #10304A;outline-offset:4p
 
   <footer style="display: flex; align-items: center; gap: 14px">
     <img src="/_blob/8afe67a526188b5eb29b4b6893e4e37f" alt="" style="height: 84px; width: auto">
-    <p style="margin: 0; background: #fff; border: 2px solid #C9DDE4; border-radius: 20px; padding: 12px 18px; font-size: 18px; line-height: 1.35"><strong style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600">Kiki:</strong> Bei <strong>Animals</strong> fehlen noch ein paar Wörter. Hören, finden, bauen – los geht's!</p>
+    <p style="margin: 0; background: #fff; border: 2px solid #C9DDE4; border-radius: 20px; padding: 12px 18px; font-size: 18px; line-height: 1.35"><strong style="font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600">Kiki:</strong> {{ kiki }}</p>
   </footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1194,"height":834}}'>
+/* id, englischer Titel, deutscher Titel, Anzahl Wörter, Seite */
+const G3 = [
+  ['hello', 'Hello & me', 'Begrüßen, sich vorstellen', 9], ['numbers', 'Numbers', 'Zahlen bis 20', 13], ['colours', 'Colours', 'Farben', 10],
+  ['school', 'School things', 'Schulsachen', 10], ['family', 'My family', 'Familie', 8], ['animals', 'Animals', 'Tiere', 10],
+  ['food', 'Food & drinks', 'Essen und Trinken', 10], ['body', 'My body', 'Körper', 10, 'KoerperEnglisch.dc.html'], ['clothes', 'Clothes', 'Kleidung', 9],
+  ['weather', 'Weather & seasons', 'Wetter und Jahreszeiten', 10], ['festivals', 'Festivals', 'Feste im Jahr', 9]
+];
+const FREE = 6;
+const G4 = [
+  ['Shopping', 'Einkaufen'], ['My dream house', 'Mein Traumhaus'], ['My day', 'Mein Tag, Wochentage'], ['Free time', 'Freizeit und Sport'],
+  ['My favourite animal', 'Mein Lieblingstier'], ['Children of the world', 'Kinder der Welt'], ['In town', 'In der Stadt']
+];
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { grade: 3 };
-    this.g3 = [
-      ['Hello & me', 'Begrüßen, sich vorstellen', 9, 9],
-      ['Numbers', 'Zahlen bis 20', 13, 13],
-      ['Colours', 'Farben', 10, 10],
-      ['School things', 'Schulsachen', 10, 7],
-      ['My family', 'Familie', 8, 5],
-      ['Animals', 'Tiere', 10, 4, true],
-      ['Food & drinks', 'Essen und Trinken', 10, 0],
-      ['Clothes', 'Kleidung', 9, 0],
-      ['My body', 'Körper', 10, 0],
-      ['Weather & seasons', 'Wetter und Jahreszeiten', 10, 0],
-      ['Festivals', 'Feste im Jahr', 9, 0]
-    ];
-    this.g4 = [
-      ['Shopping', 'Einkaufen', 8], ['My dream house', 'Mein Traumhaus', 10], ['My day', 'Mein Tag, Wochentage', 10],
-      ['Free time', 'Freizeit und Sport', 8], ['My favourite animal', 'Mein Lieblingstier', 10], ['Children of the world', 'Kinder der Welt', 8],
-      ['In town', 'In der Stadt', 8]
-    ];
+    this.store = { topics: {} };
+    try { const o = JSON.parse(window.localStorage.getItem('wsi.hafen.v1') || 'null'); if (o && o.topics) this.store = o; } catch (e) {}
+  }
+  isDone(i) { const d = this.store.topics[G3[i][0]]; return !!(d && d.done); }
+  isOpen(i) {
+    if (i < FREE || this.isDone(i)) return true;
+    for (let j = i + 1; j < G3.length; j++) if (this.isDone(j)) return true;
+    return this.isDone(i - 1);
   }
   renderVals() {
-    const g = this.state.grade;
+    const g = this.state.grade, self = this;
+    let todayIdx = -1;
+    for (let i = FREE - 1; i < G3.length; i++) if (this.isOpen(i) && !this.isDone(i)) { todayIdx = i; break; }
+    if (todayIdx < 0) for (let i = 0; i < FREE - 1; i++) if (!this.isDone(i)) { todayIdx = i; break; }
     const themes = g === 3
-      ? this.g3.map((t) => ({ en: t[0], de: t[1], count: t[3] + '/' + t[2], width: Math.round(t[3] / t[2] * 100) + '%', isToday: !!t[4], isOpen: !t[4], isLocked: false, isDone: t[3] === t[2], border: t[3] === t[2] ? '#0C7C74' : '#C9DDE4' }))
-      : this.g4.map((t) => ({ en: t[0], de: t[1], count: '', width: '0%', isToday: false, isOpen: false, isLocked: true, isDone: false, border: '#C9DDE4' }));
+      ? G3.map((t, i) => {
+        const open = this.isOpen(i), done = this.isDone(i), today = i === todayIdx, d = this.store.topics[t[0]] || { w: {} };
+        let known = 0; Object.keys(d.w || {}).forEach((k) => { if (d.w[k].ok > 0) known++; });
+        const k = t[4] ? (done ? t[3] : 0) : Math.min(known, t[3]);
+        return {
+          en: t[1], de: t[2], isOpen: open, isLocked: !open, isDone: done, isToday: today && !done,
+          count: done ? 'geschafft' : k + '/' + t[3], width: (done ? 100 : Math.round(k / t[3] * 100)) + '%',
+          bar: done ? '#0C7C74' : '#D99A12',
+          bg: today ? '#FFF4D6' : '#fff', border: today ? '#FFC23D' : (done ? '#0C7C74' : '#C9DDE4'), shadow: today ? '#D99A12' : '#C9DDE4',
+          cls: today ? 'today' : '', href: t[4] || 'Vokabeltrainer.dc.html', lockText: i > 0 ? 'erst „' + G3[i - 1][1] + '“ schaffen' : '',
+          go: () => { try { window.localStorage.setItem('wsi.hafen.cur', t[0]); } catch (e) {} }
+        };
+      })
+      : G4.map((t) => ({ en: t[0], de: t[1], count: '', width: '0%', isOpen: false, isLocked: true, isDone: false, isToday: false, lockText: 'ab Klasse 4' }));
+    const kiki = todayIdx >= 0 ? 'Als Nächstes wartet „' + G3[todayIdx][1] + '“. Hören, finden, bauen – los geht\'s! Fertige Themen kannst du jederzeit noch einmal üben.' : 'Alle Ladungen sind an Bord! Du kannst jedes Thema noch einmal üben.';
     return {
-      themes: themes,
+      themes: themes, kiki: kiki,
       is3: g === 3, is4: g === 4,
       c3: g === 3 ? 'tab-on' : 'btn-soft',
       c4: g === 4 ? 'tab-on' : 'btn-soft',

@@ -108,7 +108,20 @@ window.__Component = class Component extends DCLogic {
       roundSolved,
       pairsRunning: s.round < 2,
       pairsDone: s.round >= 2,
-      nextRound: () => this.setState({ round: s.round + 1, matched: [], sel: "", msg: "" })
+      nextRound: () => {
+        if (s.round + 1 >= 2) {
+          try {
+            const o = JSON.parse(window.WSILS.getItem("wsi.hafen.v1") || "null") || { topics: {} };
+            o.topics = o.topics || {};
+            const b = o.topics.body || (o.topics.body = { w: {}, runs: 0 });
+            b.done = true;
+            b.runs = (b.runs || 0) + 1;
+            window.WSILS.setItem("wsi.hafen.v1", JSON.stringify(o));
+          } catch (e) {
+          }
+        }
+        this.setState({ round: s.round + 1, matched: [], sel: "", msg: "" });
+      }
     };
   }
 };
